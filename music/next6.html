@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+    background-color: #ffd1dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+h2 {
+    color: #ffffff;
+    font-size: 23px;   /* 👈 reduce this (12px / 13px / 14px) */
+    line-height: 1.2;
+    margin: 0;
+    margin-top: 600px;
+    text-align: center;
+    font-weight: 300; 
+}
+
+
+
+
+
+.page {
+    width: 360px;
+    height: 680px;
+    background-color: #ff8fb3;
+    border-radius: 22px;
+    position: relative;   /* 🔑 anchor for overlap */
+    overflow: visible;    /* 🔓 allow overlap */
+}
+
+
+
+
+.sub-text {
+    font-size: 12px;
+    color: #8b3a62;
+    margin: 10px 0 14px;
+    font-style: italic;
+}
+
+.play-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.play {
+    font-size: 30px; /* Play button size */
+    cursor: pointer;
+    color: #b03060; 
+    line-height: 1;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 0;
+}
+
+.side-text {
+    font-size: 12px;
+    color: #8b3a62;
+    font-style: italic;
+}
+
+/* Move "next" to very bottom and clickable */
+.next {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: #b03060;
+    cursor: pointer;
+
+}
+
+/* ❤️ HEART ANIMATION */
+.heart {
+    position: absolute;
+    top: calc(100% - 80px); 
+    width: 26px;
+    height: 26px;
+    opacity: 0;
+    pointer-events: none;
+    animation: gentleRise 9s infinite ease-in-out;
+}
+
+.heart svg {
+    width: 100%;
+    height: 100%;
+    fill: #b03060;
+}
+.frame-img {
+    position: absolute;
+    top: 58px;          /* move image UP (overlap) */
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 300px;        /* FREE to change */
+    height: 550px;       /* FREE to change */
+
+    object-fit: cover;
+    border-radius: 20px;
+    z-index: 10;         /* on top of frame */
+}
+
+
+
+/* Hearts spread horizontally with different delays */
+.heart1 { left: 90%; animation-delay: 0s; }
+.heart2 { left: 30%; animation-delay: 1.5s; }
+.heart3 { left: 60%; animation-delay: 3s; }
+.heart4 { left: -2%; animation-delay: 4.5s; }
+.heart5 { left: 30%; animation-delay: 6s; }
+
+@keyframes gentleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+    35% {
+        transform: translateY(-110px) scale(1.1);
+        opacity: 0.5;
+    }
+    80% {
+        transform: translateY(-535px) scale(0.9);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<div class="page">
+
+    <!-- Floating hearts using SVG for consistent design -->
+    <div class="heart heart1">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                     2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 
+                     3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 
+                     3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <div class="heart heart2">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                     2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 
+                     3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 
+                     3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <div class="heart heart3">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                     2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 
+                     3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 
+                     3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <div class="heart heart4">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                     2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 
+                     3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 
+                     3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+
+    <div class="heart heart5">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                     2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 
+                     3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 
+                     3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
+    <h2>
+        Blessed to have you <br>As my Better-half<br>
+    </h2>
+
+
+    <!-- Clickable next at bottom -->
+    <div class="next" onclick="goNext()">Next →</div>
+
+</div>
+<img src="mine3.jpeg" class="frame-img">
+
+
+
+<script>
+function goNext() {
+    // Navigate to the next page
+    window.location.href = "next7.html"; // replace with your next page file
+}
+</script>
+</body>
+</html>
+
+
+
+
